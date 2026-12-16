@@ -1,0 +1,162 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+<style>
+.ts { display: grid; gap: var(--cds-gap-lg); max-width: 920px; margin: 0 auto; }
+.ts h1 { font: 400 var(--cds-font-size-title)/1.1 var(--font-anthropic-serif); margin: 0; text-wrap: balance; }
+.ts h2 { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: 0 0 var(--cds-gap-sm); text-wrap: balance; }
+.ts-take { font-size: var(--cds-font-size-heading); line-height: 1.4; margin: var(--cds-gap-sm) 0 0; max-width: 64ch; }
+.ts-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: var(--cds-gap-md); }
+.ts-card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); min-width: 0; }
+.ts-label { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
+.ts-big { font: 400 var(--cds-font-size-title)/1.1 var(--font-anthropic-serif); font-variant-numeric: tabular-nums; margin-top: 4px; overflow-wrap: anywhere; min-height: 1.1em; }
+.ts-sub { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); margin-top: 4px; }
+.ts-chart { position: relative; min-height: 340px; }
+.ts-scroll { overflow-x: auto; }
+.ts table { width: 100%; border-collapse: collapse; font-size: var(--cds-font-size-body); }
+.ts th, .ts td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--color-border-line); vertical-align: top; }
+.ts th { color: var(--color-fg-muted); font-weight: var(--cds-font-weight-medium); font-size: var(--cds-font-size-caption); }
+.ts .n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ts .neg { color: var(--color-bad); }
+.ts .pos { color: var(--color-ok); }
+.ts-note { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); max-width: 72ch; margin: var(--cds-gap-sm) 0 0; }
+.ts-tip { position: absolute; pointer-events: none; padding: 6px 8px; border-radius: 6px; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); box-shadow: var(--cds-shadow-popover); color: var(--cds-text-secondary); font-size: var(--cds-font-size-caption); white-space: nowrap; z-index: 2; }
+</style>
+<div class="ts">
+  <header>
+    <h1 id="title">Tesla score</h1>
+    <p class="ts-take" id="takeaway">The project is at <b data-draw="total" data-source="summary" data-field="total" data-row="0">—</b> of <b data-draw="goal">—</b> points, <b data-draw="share" data-source="summary" data-field="share" data-row="0">—</b> of a real Tesla. The four FSD pillars are at <b data-draw="fsdshare" data-source="summary" data-field="fsdShare" data-row="0">—</b>, and the weakest pillar is <b data-draw="weakest" data-source="summary" data-field="weakest" data-row="0">—</b>.</p>
+  </header>
+
+  <section class="ts-tiles" id="tiles" aria-label="Headline numbers">
+    <div class="ts-card" id="tile-total">
+      <div class="ts-label">Overall score</div>
+      <div class="ts-big dash-skeleton" data-draw="total" data-source="summary" data-field="total" data-row="0">—</div>
+      <div class="ts-sub">of <span data-draw="goal">—</span> points</div>
+    </div>
+    <div class="ts-card" id="tile-change">
+      <div class="ts-label">Change since the first score</div>
+      <div class="ts-big dash-skeleton" data-draw="change" data-source="summary" data-field="change" data-row="0">—</div>
+      <div class="ts-sub">the first score was <span data-draw="was" data-source="summary" data-field="was" data-row="0">—</span></div>
+    </div>
+    <div class="ts-card" id="tile-fsd">
+      <div class="ts-label">The four FSD pillars</div>
+      <div class="ts-big dash-skeleton" data-draw="fsd" data-source="summary" data-field="fsd" data-row="0">—</div>
+      <div class="ts-sub">of <span data-draw="fsdmax" data-source="summary" data-field="fsdMax" data-row="0">—</span> points</div>
+    </div>
+  </section>
+
+  <section id="pillars">
+    <h2 id="pillars-title">Points for each pillar</h2>
+    <div class="ts-chart dash-skeleton" id="pillar-chart" data-embeddable data-draw="bars" data-source="pillars" data-field="points">—</div>
+    <p class="ts-note">The four FSD pillars come first. The pillar with the lowest share is red. Each pillar is worth up to <span data-draw="cell">—</span> points.</p>
+  </section>
+
+  <section id="why">
+    <h2 id="why-title">What holds each pillar back</h2>
+    <div class="ts-scroll">
+      <table id="why-table" data-source="pillars" data-row-key="pillar">
+        <thead><tr><th data-field="pillar">Pillar</th><th class="n" data-field="points">Points</th><th class="n" data-field="was">First score</th><th data-field="why">Why</th></tr></thead>
+        <tbody data-draw="rows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="history">
+    <h2 id="history-title">Changes to the score</h2>
+    <div class="ts-scroll">
+      <table id="history-table" data-source="log" data-row-key="day">
+        <thead><tr><th data-field="day">Day</th><th class="n" data-field="total">Total</th><th class="n" data-field="delta">Change</th><th data-field="note">Note</th></tr></thead>
+        <tbody data-draw="history"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="how">
+    <h2 id="how-title">How the score works</h2>
+    <p class="ts-note">A score of <span data-draw="goal">—</span> is a real Tesla: its driving, its screen, its world and everything that keeps it running. The score is ten pillars worth up to <span data-draw="cell">—</span> points each. Points change only for something proven in the real game or on the real iPad. Work that is built but not yet tried there counts under Real-world, not under its own pillar. The pillar points are Claude's own estimate from the grading rounds and the real-game black boxes, not a measurement.</p>
+  </section>
+</div>
+<script>
+const GOAL = 1000000, CELL = 100000;
+const fmt = d3.format(','), pct1 = d3.format('.1%');
+const sgn = v => (v > 0 ? '+' : v < 0 ? '−' : '') + fmt(Math.abs(v));
+dash.calc('summary', {
+  title: 'Score, shares and change',
+  description: 'The ten pillars added up, their share of a full Tesla, the four FSD pillars on their own, the change since the first score and the weakest pillar.',
+  inputs: ['pillars'],
+  fn: (pillars) => {
+    const p = pillars.map(r => ({ ...r, points: +r.points, max: +r.max, was: +r.was }));
+    const total = d3.sum(p, r => r.points), full = d3.sum(p, r => r.max), was = d3.sum(p, r => r.was);
+    const fsd = p.filter(r => r.group === 'FSD'), fsdPts = d3.sum(fsd, r => r.points), fsdMax = d3.sum(fsd, r => r.max);
+    const weak = d3.least(p, r => r.points / r.max);
+    return [{ total, full, share: total / full, was, change: total - was, fsd: fsdPts, fsdMax, fsdShare: fsdPts / fsdMax, weakest: weak.pillar, weakestPoints: weak.points, weakestMax: weak.max }];
+  }
+});
+const summary = () => { const g = dash.data('summary'); return { g, s: g.status === 'ok' && g.data && g.data.length ? g.data[0] : null }; };
+const put = (name, f) => dash.draw(name, el => {
+  const { g, s } = summary();
+  el.textContent = s ? f(s) : g.status === 'error' ? 'n/a' : '—';
+  if (g.status !== 'loading') el.classList.remove('dash-skeleton');
+});
+put('total', s => fmt(s.total));
+put('share', s => pct1(s.share));
+put('was', s => fmt(s.was));
+put('fsd', s => fmt(s.fsd));
+put('fsdmax', s => fmt(s.fsdMax));
+put('fsdshare', s => pct1(s.fsdShare));
+put('weakest', s => s.weakest + ' (' + fmt(s.weakestPoints) + ' of ' + fmt(s.weakestMax) + ')');
+dash.draw('change', el => {
+  const { g, s } = summary();
+  el.textContent = s ? sgn(s.change) : g.status === 'error' ? 'n/a' : '—';
+  el.classList.toggle('neg', !!s && s.change < 0);
+  el.classList.toggle('pos', !!s && s.change > 0);
+  if (g.status !== 'loading') el.classList.remove('dash-skeleton');
+});
+dash.draw('goal', el => { el.textContent = fmt(GOAL); });
+dash.draw('cell', el => { el.textContent = fmt(CELL); });
+
+dash.draw('bars', el => {
+  const g = dash.data('pillars');
+  if (g.status !== 'ok' || !g.data.length) {
+    el.replaceChildren();
+    el.textContent = g.status === 'error' ? "The pillar scores didn't load." : '—';
+    if (g.status !== 'loading') el.classList.remove('dash-skeleton');
+    return;
+  }
+  el.classList.remove('dash-skeleton');
+  const rows = g.data.map(r => ({ name: r.pillar, v: +r.points, max: +r.max, was: +r.was }));
+  const weak = d3.least(rows, r => r.v / r.max);
+  const w = Math.max(260, el.clientWidth || 640), ml = w < 420 ? 96 : 120, mr = 62, rowH = 32, h = rows.length * rowH + 8;
+  const x = d3.scaleLinear([0, d3.max(rows, r => r.max)], [ml, w - mr]);
+  const svg = d3.create('svg').attr('viewBox', '0 0 ' + w + ' ' + h).attr('width', '100%').attr('height', h).attr('role', 'img')
+    .attr('aria-label', 'Points for each of the ten pillars, out of ' + fmt(d3.max(rows, r => r.max)) + ' each').style('display', 'block');
+  const tip = d3.create('div').attr('class', 'ts-tip').style('display', 'none');
+  const gr = svg.selectAll('g').data(rows).join('g').attr('transform', (r, i) => 'translate(0,' + (i * rowH + 4) + ')');
+  gr.append('text').attr('x', ml - 10).attr('y', 18).attr('text-anchor', 'end').style('fill', 'var(--cds-text-secondary)').style('font-size', 'var(--cds-font-size-caption)').text(r => r.name);
+  gr.append('rect').attr('x', ml).attr('y', 6).attr('width', r => x(r.max) - ml).attr('height', 16).attr('rx', 4).style('fill', 'var(--cds-chart-muted)').style('opacity', 0.35);
+  gr.append('rect').attr('x', ml).attr('y', 6).attr('width', r => Math.max(2, x(r.v) - ml)).attr('height', 16).attr('rx', 4).style('fill', r => (r === weak ? 'var(--cds-chart-status-critical)' : dash.colors[0]));
+  gr.append('text').attr('x', w).attr('y', 18).attr('text-anchor', 'end').style('fill', 'var(--color-fg)').style('font-size', 'var(--cds-font-size-caption)').style('font-variant-numeric', 'tabular-nums').text(r => fmt(r.v));
+  gr.append('rect').attr('x', 0).attr('y', 0).attr('width', w).attr('height', rowH).style('fill', 'transparent')
+    .on('mousemove', (ev, r) => {
+      const box = el.getBoundingClientRect();
+      tip.style('display', 'block').text(r.name + ': ' + fmt(r.v) + ' of ' + fmt(r.max) + ' (first score ' + fmt(r.was) + ')');
+      const tw = tip.node().offsetWidth;
+      tip.style('left', Math.max(0, Math.min(box.width - tw, ev.clientX - box.left - tw / 2)) + 'px').style('top', Math.max(0, ev.clientY - box.top - 40) + 'px');
+    })
+    .on('mouseleave', () => tip.style('display', 'none'));
+  el.replaceChildren(svg.node(), tip.node());
+});
+
+dash.draw('rows', tb => {
+  const g = dash.data('pillars');
+  if (g.status !== 'ok') { tb.replaceChildren(); return; }
+  const tr = d3.select(tb).selectAll('tr').data(g.data).join('tr');
+  tr.selectAll('td').data(r => [r.pillar, fmt(+r.points), fmt(+r.was), r.why]).join('td').attr('class', (d, i) => (i === 1 || i === 2 ? 'n' : null)).text(d => d);
+});
+dash.draw('history', tb => {
+  const g = dash.data('log');
+  if (g.status !== 'ok') { tb.replaceChildren(); return; }
+  const tr = d3.select(tb).selectAll('tr').data(g.data).join('tr');
+  tr.selectAll('td').data(r => [r.day, fmt(+r.total), +r.delta === 0 ? '0' : sgn(+r.delta), r.note]).join('td').attr('class', (d, i) => (i === 1 || i === 2 ? 'n' : null)).text(d => d);
+});
+</script>
