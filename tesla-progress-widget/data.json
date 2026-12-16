@@ -1,0 +1,10 @@
+{
+  "at": "2026-12-16T21:10:00Z",
+  "pts": [50000, 52000, 50000, 56000, 50000, 76000, 62000, 59000, 67000, 28000],
+  "log": [
+    { "day": "Dec 16", "delta": 4000, "note": "Tests, CI gates, black box" },
+    { "day": "Dec 16", "delta": -63000, "note": "Independent Opus grade" },
+    { "day": "Dec 16", "delta": -15000, "note": "Re-rated on real-game data" },
+    { "day": "Dec 15", "delta": 0, "note": "Score started" }
+  ]
+}

@@ -1,0 +1,21 @@
+{"skill": "c088a724.fa0eb5cf", "harness": "1.1", 
+  "name": "Tesla Progress",
+  "prompt": "make a widget that shows progress with this tesla thing. chose a number that you think represents the closest to tesla as possible, then where you'd say we're at. make that number 100000 for tesla, or 1,000,000. then you update it as you work",
+  "look": {
+    "level": 3,
+    "style": "Charge cells",
+    "idea": "How close the project is to a real Tesla, out of 1,000,000",
+    "hero": "The score, with ten charge cells for the ten pillars it is made of",
+    "palette": "near-black or white ground, blue charge, red for the weakest pillar",
+    "type": "default, score 34 under its label",
+    "archetype": "chart"
+  },
+  "hosts": [],
+  "location": false,
+  "settings": [],
+  "connector": null,
+  "updates": [
+    { "kind": "chat", "origin": "asked", "words": "you update it as you work" }
+  ],
+  "feed": true
+}

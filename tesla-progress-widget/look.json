@@ -1,0 +1,66 @@
+{
+  "level": 3,
+  "use": "personal",
+  "core": "A score out of 1,000,000 where 1,000,000 is a real Tesla (FSD, iPad UI, Reality View, the map and everything around them). The current score is the hero, with the share done, a bar that fills toward the goal, the ten pillars the score is made of (weakest ones visible), and what changed last (points and a few words) with its date. The score is updated by Claude as the work goes on.",
+  "asked": "make a widget that shows progress on the Tesla project: pick a number that stands for a full Tesla (100000 or 1,000,000), say where we are, and update it as the work goes on",
+  "theme": true,
+  "build": "mortgage",
+  "things": [
+    "charge bar with cells",
+    "speedometer arc",
+    "steering wheel",
+    "lane lines on a road",
+    "range readout",
+    "touchscreen tile"
+  ],
+  "ideas": [
+    {
+      "name": "Charge cells",
+      "body": "A flat charge bar of ten cells in one capsule: each cell is one pillar of the score and fills by that pillar's points, so the whole bar fills to the total. Big white number above it, small caption 'of 1,000,000' beside it.",
+      "holds": "hero number = total points; cells = the 10 pillars; filled share of the bar = progress; the weakest cell is red",
+      "detail": "no battery bolt, no logo, no shine",
+      "own": true,
+      "ground": ["#0F1115", "#F3F4F6", "#5B8CFF", "#2F59D1"],
+      "type": "default",
+      "rows": "pillar name left, thin bar in the middle, points right",
+      "fit": 5,
+      "calm": false
+    },
+    {
+      "name": "Dash arc",
+      "body": "A 270 degree arc like a speedometer sweeping from 0 to 1,000,000 with the score in the middle and the last change under it.",
+      "holds": "arc fill = progress; centre number = total; caption = last change",
+      "detail": "no needle, no ticks beyond four",
+      "own": true,
+      "ground": ["#12141A", "#EEF0F4", "#5B8CFF", "#2F59D1"],
+      "type": "rounded",
+      "rows": "two columns of pillars with small dots for fill",
+      "fit": 4,
+      "calm": false
+    },
+    {
+      "name": "Road to Tesla",
+      "body": "A road that runs from the bottom left to the top right with a dashed centre line; the car marker sits at the score along the road and a finish flag sits at 1,000,000.",
+      "holds": "marker position = progress; number = total",
+      "detail": "no scenery",
+      "own": false,
+      "ground": ["#101216", "#F1F2F5", "#9AA3B2", "#4B5563"],
+      "type": "default",
+      "rows": "milestone ticks at every 100,000",
+      "fit": 3,
+      "calm": false
+    },
+    {
+      "name": "Plain ledger",
+      "body": "A white card with ink text: the number, a single blue bar underneath, and the ten pillars as a tidy list of name, points.",
+      "holds": "number = total; bar = progress; list = pillars",
+      "detail": "no decoration at all",
+      "own": false,
+      "ground": ["#FFFFFF", "#101216", "#2F59D1", "#5B8CFF"],
+      "type": "default",
+      "rows": "name left, points right, rule between",
+      "fit": 4,
+      "calm": true
+    }
+  ]
+}
