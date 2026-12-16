@@ -6,6 +6,6 @@
 "Reality View",50000,100000,54000,"Everything else","Fixed on the mock, never seen on the iPad; the level pack there is stale"
 "iPad UI",76000,100000,78000,"Everything else","Polished, but some text is low contrast and the updater was never seen working"
 "Sassieland",62000,100000,66000,"Everything else","Still a toy look; the 12-14 map never loaded in the game; map tests are not in CI"
-"Reliability",58000,100000,66000,"Everything else","main is unprotected, two work-in-progress commits are on it, and the PC pulls it"
-"Testing",64000,100000,74000,"Everything else","The sim caught none of the last four problems the owner found"
+"Reliability",59000,100000,66000,"Everything else","main is unprotected and the PC pulls it; a CI check now blocks new work-in-progress commits"
+"Testing",67000,100000,74000,"Everything else","Torque-hand tests, black-box events and CI gates added; the sim still missed the last four owner-found problems"
 "Real-world",28000,100000,35000,"Everything else","84 commits since the last real data; the overnight stress queue was never run"
